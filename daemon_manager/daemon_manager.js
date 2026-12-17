@@ -52,11 +52,8 @@ function __keepAlive(title) {
 
 __keepAlive("Daemon Manager");
 
-const PowerManager = android.os.PowerManager;
-const powerManager = context.getSystemService(context.POWER_SERVICE);
-
-const wakeLock = powerManager.newWakeLock(
-    PowerManager.PARTIAL_WAKE_LOCK,
+const wakeLock = context.getSystemService(context.POWER_SERVICE).newWakeLock(
+    android.os.PowerManager.PARTIAL_WAKE_LOCK,
     "DaemonManager::WakeLock"
 );
 
